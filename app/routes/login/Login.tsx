@@ -1,3 +1,4 @@
+import {authClient} from "~/lib/auth-client";
 import { auth } from "~/lib/auth.server";
 import { useFetcher, redirect } from "react-router";
 import type { Route } from "./+types/Login";
@@ -51,6 +52,13 @@ export async function action({ request }: Route.ActionArgs) {
 export default function Login({}: Route.ComponentProps) {
     const fetcher = useFetcher<typeof action>();
 
+    async function githubSignIn() {
+        await authClient.signIn.social({
+            provider:'github',
+            callbackURL: '/'
+        });
+    }
+
     return (
         <main className={styles.login}>
             <h1>Login page</h1>
@@ -69,6 +77,7 @@ export default function Login({}: Route.ComponentProps) {
                 <input type="text" name="password" id="password" required />
                 <button type="submit">Login</button>
             </fetcher.Form>
+            <button onClick={githubSignIn}>Sign in with your Github account</button>
         </main>
     );
 }

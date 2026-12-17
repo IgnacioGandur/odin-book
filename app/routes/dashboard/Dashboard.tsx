@@ -8,6 +8,8 @@ export async function loader({ request }: Route.LoaderArgs) {
         headers: request.headers,
     });
 
+    console.log("The content of session is: ", session);
+
     if (!session) {
         throw redirect("/login");
     }
