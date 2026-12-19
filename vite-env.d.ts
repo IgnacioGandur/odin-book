@@ -11,6 +11,7 @@ interface ImportMetaEnv {
     readonly DATABASE_URL: string;
     readonly GITHUB_CLIENT_ID: string;
     readonly GITHUB_CLIENT_SECRET: string;
+    readonly VITE_SOCKET_IO_URL: string;
     // more env variables...
 }
 
